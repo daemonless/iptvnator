@@ -18,8 +18,12 @@ Cross-platform IPTV player web app supporting M3U/M3U8 playlists, Xtream Codes, 
 | **Source** | [https://github.com/4gray/iptvnator](https://github.com/4gray/iptvnator) |
 | **Website** | [https://4gray.github.io/iptvnator/](https://4gray.github.io/iptvnator/) |
 
-## Prerequisites
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
+## Prerequisites
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -117,14 +121,6 @@ Save the files above, then run `appjail-director up`.
 >
 > To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
 
-### Fjord
-
-Install and manage **IPTVnator** on FreeBSD with [fjord](https://fjord.daemonless.io):
-
-```bash
-fjord install iptvnator
-```
-
 ### Bastille
 
 > [!WARNING]
@@ -178,11 +174,6 @@ Open `http://<server>:4333` from another machine (the server's own browser can't
 | Port | Protocol | Description |
 |------|----------|-------------|
 | `4333` | TCP | Web UI and proxied backend API |
-
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
