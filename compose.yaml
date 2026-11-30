@@ -3,7 +3,7 @@ name: iptvnator
 x-daemonless:
   title: "IPTVnator"
   icon: ":material-television-play:"
-  category: "Media & Photos"
+  category: "Media Servers"
   description: "Cross-platform IPTV player web app supporting M3U/M3U8 playlists, Xtream Codes, and Stalker portals."
   upstream_url: "https://github.com/4gray/iptvnator"
   web_url: "https://4gray.github.io/iptvnator/"
