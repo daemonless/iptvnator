@@ -1,0 +1,16 @@
+# dbuild configuration file
+# Full reference: https://github.com/daemonless/dbuild
+
+build:
+  variants:
+    - tag: latest
+      containerfile: Containerfile
+      default: true
+
+cit:
+  mode: screenshot
+  port: 4333
+  health: /api/health
+  wait: 120
+  ready: "IPTVnator web backend listening on"
+  screenshot_wait: 5

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+echo "[init] Initializing IPTVnator..."
+
+PORT="${PORT:-3000}"
+BACKEND_URL="${BACKEND_URL:-/api}"
+
+mkdir -p /config /var/log/nginx /var/run /var/tmp/nginx /app/public/assets
+chown -R bsd:bsd /config
+
+sed "s/__PORT__/${PORT}/g" \
+    /usr/local/etc/nginx/iptvnator.conf.template \
+    > /usr/local/etc/nginx/iptvnator.conf
+
+/usr/local/bin/node <<'NODE'
+const fs = require('node:fs');
+
+fs.writeFileSync(
+    '/app/public/assets/app-config.js',
+    `window.__IPTVNATOR_CONFIG__ = ${JSON.stringify(
+        { BACKEND_URL: process.env.BACKEND_URL || '/api' },
+        null,
+        2
+    )};\n`
+);
+NODE
+chmod 644 /app/public/assets/app-config.js
+
+echo "[init] Done"

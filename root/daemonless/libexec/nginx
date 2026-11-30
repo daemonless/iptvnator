@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+echo "[INFO] Starting nginx on port 4333..."
+exec /usr/local/sbin/nginx -g "daemon off;" -c /usr/local/etc/nginx/iptvnator.conf

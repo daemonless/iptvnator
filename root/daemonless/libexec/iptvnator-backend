@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+echo "[INFO] Starting IPTVnator backend on 127.0.0.1:${PORT:-3000}..."
+exec dsu bsd /usr/local/bin/node /app/web-backend/main.cjs
