@@ -1,0 +1,50 @@
+name: iptvnator
+
+x-daemonless:
+  title: "IPTVnator"
+  icon: ":material-television-play:"
+  category: "Media & Photos"
+  description: "Cross-platform IPTV player web app supporting M3U/M3U8 playlists, Xtream Codes, and Stalker portals."
+  upstream_url: "https://github.com/4gray/iptvnator"
+  web_url: "https://4gray.github.io/iptvnator/"
+  user: "bsd"
+  mlock: false
+  community: "Discord:https://discord.gg/Kb9tkhecZT"
+
+  docs:
+    env:
+      PUID: "User ID for the application process"
+      PGID: "Group ID for the application process"
+      TZ: "Timezone for the container"
+      BACKEND_URL: "Browser-facing backend API path used by the PWA"
+      CLIENT_URL: "Allowed browser origin(s) for backend CORS (comma-separated)"
+      IPTVNATOR_STORAGE: "Storage mode: 'server' persists data in /config, 'none' runs stateless"
+      IPTVNATOR_PROXY_ALLOW_PRIVATE_NETWORKS: "Set to '1' to allow proxying private/LAN IPTV endpoints"
+      IPTVNATOR_ACCESS_TOKEN:
+        desc: "Shared access token required by clients before accessing the library"
+        optional: true
+    volumes:
+      /config: "Application data directory (SQLite database under /config/databases)"
+    ports:
+      4333: "Web UI and proxied backend API"
+
+services:
+  iptvnator:
+    image: ghcr.io/daemonless/iptvnator:latest
+    container_name: iptvnator
+    restart: unless-stopped
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - BACKEND_URL=/api
+      - CLIENT_URL=http://localhost:4333
+      - IPTVNATOR_STORAGE=server
+      - IPTVNATOR_PROXY_ALLOW_PRIVATE_NETWORKS=0
+
+    volumes:
+      - /path/to/containers/iptvnator:/config
+
+    ports:
+      - "4333:4333"
