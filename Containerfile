@@ -7,7 +7,7 @@
 # syntax=docker/dockerfile:1
 # IPTVnator - Self-hosted IPTV player web app and backend on FreeBSD
 
-ARG BASE_VERSION=15.1
+ARG BASE_VERSION=15
 ARG UPSTREAM_URL="https://api.github.com/repos/4gray/iptvnator/releases/latest"
 
 # ==========================================================================
