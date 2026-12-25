@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-11T00:39:04Z",
+  "generated": "2026-12-25T10:07:09Z",
   "image": "iptvnator",
   "tags": {
     "latest": {
       "app_version": "0.26.0",
       "arch": "amd64",
-      "generated": "2026-12-11T00:38:22Z",
+      "generated": "2026-12-25T10:06:30Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -259,7 +259,7 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
@@ -374,14 +374,14 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.8_1,3"
+            "version": "1.30.9_1,3"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "node24",
-            "version": "24.22.3"
+            "version": "24.24.0"
           },
           {
             "licenses": [
